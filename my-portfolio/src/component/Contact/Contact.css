@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap');
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.cs {
+  font-family: 'DM Mono', monospace;
+  background: linear-gradient(90deg, var(--bg-left) 50%, var(--bg-right) 50%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative grid lines */
+.cs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Big watermark */
+.cs-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(8rem, 18vw, 22rem);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line);
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+.cs-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0;
+  max-width: 1000px;
+  width: 100%;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+  animation: fadeUp 0.6s ease both;
+}
+
+/* ── LEFT PANEL ── */
+.cs-left {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 3.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-left::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 240, 232, 0.1);
+}
+
+.cs-left::before {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 240, 232, 0.1);
+}
+
+.cs-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cs-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.cs-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.cs-heading em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.cs-sub {
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: rgba(245, 240, 232, 0.55);
+  max-width: 240px;
+  margin-bottom: 3rem;
+}
+
+.cs-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.cs-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.72rem;
+  color: rgba(245, 240, 232, 0.75);
+  letter-spacing: 0.02em;
+}
+
+.cs-detail-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── RIGHT PANEL ── */
+.cs-right {
+  background: var(--form-bg);
+  padding: 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cs-form-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cs-form-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.cs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.cs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.cs-field label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cs-field input,
+.cs-field textarea {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink);
+background-color: white;
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  padding: 0.6rem 0;
+  outline: none;
+  transition: border-color 0.25s;
+  resize: none;
+  width: 100%;
+}
+
+.cs-field input::placeholder,
+.cs-field textarea::placeholder {
+  color: black;
+
+}
+
+.cs-field input:focus,
+.cs-field textarea:focus {
+  border-bottom-color: var(--ink);
+}
+
+.cs-field textarea {
+  min-height: 90px;
+  line-height: 1.7;
+}
+
+/* ── Submit button ── */
+.cs-submit {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.cs-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: none;
+  padding: 0.95rem 2rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cs-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateX(-101%);
+  transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 0;
+}
+
+.cs-btn:hover::after {
+  transform: translateX(0);
+}
+
+.cs-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.cs-btn:hover { transform: translateY(-1px); }
+.cs-btn:active { transform: translateY(0); }
+.cs-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.cs-arrow {
+  position: relative;
+  z-index: 1;
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+
+.cs-btn:hover .cs-arrow { transform: translate(3px, -3px); }
+
+/* ── Status messages ── */
+.cs-status {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  padding: 0.6rem 1rem;
+  border-left: 2px solid;
+}
+
+.cs-status.success {
+  color: #2d6a3f;
+  border-color: #2d6a3f;
+  background: #f0faf3;
+}
+
+.cs-status.error {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #fdf4f2;
+}
+
+/* ── Animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .cs { background: linear-gradient(180deg, var(--bg-left) 50%, var(--bg-right) 50%); }
+  .cs-inner { grid-template-columns: 1fr; }
+  .cs-left  { padding: 2.5rem 2rem; }
+  .cs-right { padding: 2.5rem 2rem; }
+  .cs-row   { grid-template-columns: 1fr; }
+  .cs-sub   { max-width: 100%; }
+}

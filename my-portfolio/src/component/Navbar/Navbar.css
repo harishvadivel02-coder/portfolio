@@ -1,0 +1,66 @@
+.Navbar img{
+    height: 100px;
+    width:200px;
+}
+.Navbar{
+    height: 5rem;
+    width:100vw;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 3; 
+    background-color: black;
+}
+.Navbar button{
+    height: 40px;
+    width: 100px;
+    max-width: 75rem;
+    border-radius: 15px;
+
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-size: medium;
+}
+.logo{
+    object-fit:cover; 
+    height: 3rem;
+    width: 4rem;
+}
+.desktopmenulist{
+    cursor:pointer;
+    margin: 1rem;
+    color: white;
+    font-size: 20px;
+}
+.desktopmenulist:hover{
+    color: yellow;
+    border-bottom: 0.5rem;
+    border-bottom: 3px solid yellow;
+}
+/* NAVBAR RESPONSIVENESS */
+@media screen and (max-width: 768px) {
+    .Navbar {
+        padding: 0.5rem 1rem; /* Smaller padding for mobile */
+        height: 4rem;
+    }
+
+    .desktopMenu {
+        display: none; /* Hides desktop links on mobile */
+    }
+
+    .logo {
+        height: 2.5rem; /* Scale down logo */
+    }
+
+    .Navbar button {
+        width: 80px; /* Slimmer button for mobile */
+        font-size: small;
+    }
+}

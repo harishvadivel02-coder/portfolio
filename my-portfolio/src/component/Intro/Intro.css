@@ -1,0 +1,146 @@
+#intro {
+    /* height: calc(100vh - 5rem) ensures it fills the screen minus navbar height */
+    height: calc(100vh - 5rem); 
+    width: 100vw;
+    
+    /* MATCHING YOUR NAVBAR PADDING */
+    padding: 1rem 2rem; 
+    
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* CRITICAL: ensures padding doesn't push the width past 100vw */
+    box-sizing: border-box; 
+}
+
+.leftside {
+    width: 100%;
+    max-width: 800px; /* Limits text width for better readability */
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 100px;
+}
+
+.bg {
+    position: absolute;
+    /* Aligns image edge with the 2rem padding of the Navbar button */
+    right: 2rem; 
+    bottom: 0;
+    height: 90%;
+    z-index: 1;
+    object-fit: contain;
+    pointer-events: none;
+    padding-right: 50px;
+}
+
+/* Optional: Typography tweaks to match your current styling */
+.hello {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.introtext {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.introname {
+    color: yellow; /* Matches your navbar hover color */
+}
+
+.intropara {
+    font-size: 1rem;
+    max-width: 450px;
+    margin: 1.5rem 0;
+}
+.button {
+    /* Layout & Size */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    width: 10rem;
+    padding: 0.75rem 1.5rem;
+    
+    /* Styling */
+    background-color: white; /* Matches your navbar button */
+    color: black;
+    border: 2px solid white;
+    border-radius: 2rem; /* Fully rounded 'pill' shape */
+    
+    /* Typography */
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    
+    /* Animation */
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Hover Effect */
+.button:hover {
+    background-color: transparent;
+    color: yellow; /* Matches your navbar hover color */
+    border-color: yellow;
+    transform: translateY(-3px); /* Subtle lift effect */
+    box-shadow: 0 10px 20px rgba(255, 255, 0, 0.2); /* Soft yellow glow */
+}
+
+/* Active (Click) Effect */
+.button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 10px rgba(255, 255, 0, 0.2);
+}
+/* INTRO SECTION RESPONSIVENESS */
+@media screen and (max-width: 768px) {
+    #intro {
+        flex-direction: column; /* Stack elements vertically */
+        justify-content: center;
+        text-align: center; /* Center-align text for mobile */
+        padding: 2rem 1rem;
+        height: auto; /* Allow section to grow with content */
+        min-height: 100vh;
+    }
+
+    .leftside {
+        width: 100%;
+        align-items: center; /* Centers the button and spans */
+        margin-top: 4rem; /* Space for the sticky navbar */
+    }
+
+    .introtext {
+        font-size: 2.5rem; /* Shrink font size for mobile screens */
+    }
+
+    .intropara {
+        font-size: 0.9rem;
+        max-width: 100%;
+    }
+
+    .bg {
+        position: relative; /* Remove from absolute layer to place below text */
+        right: auto;
+        height: 300px; /* Fixed height for mobile image */
+        margin-top: 2rem;
+        z-index: 1;
+    }
+}
+
+/* Extra small screens (Phones) */
+@media screen and (max-width: 480px) {
+    .introtext {
+        font-size: 2rem;
+    }
+    
+    .bg {
+        height: 250px;
+    }
+}
